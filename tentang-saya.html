@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Saya - Nadya</title>
+    <style>
+        :root {
+            --navy: #14213d;
+            --navy2: #1f3563;
+            --gold: #b8913b;
+            --ivory: #faf8f3;
+            --paper: #fff;
+            --text: #222831;
+            --muted: #5d6678;
+            --line: #e4dfd2
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: "Segoe UI", system-ui, sans-serif;
+            background: var(--ivory);
+            color: var(--text);
+            line-height: 1.75
+        }
+
+        h1,
+        h2,
+        h3,
+        .logo {
+            font-family: Georgia, "Times New Roman", serif
+        }
+
+        a {
+            color: var(--navy2);
+            text-decoration: none
+        }
+
+        header {
+            background: var(--navy);
+            border-bottom: 3px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 10
+        }
+
+        nav {
+            max-width: 1000px;
+            margin: auto;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 1.25rem;
+            letter-spacing: .5px
+        }
+
+        .logo span {
+            color: var(--gold)
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 4px
+        }
+
+        .menu a {
+            display: block;
+            color: #cfd6e6;
+            padding: 8px 14px;
+            font-size: .95rem;
+            border-bottom: 2px solid transparent
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            color: #fff;
+            border-bottom-color: var(--gold)
+        }
+
+        #burger {
+            display: none;
+            background: none;
+            border: 1px solid #4a5a82;
+            color: #fff;
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-size: 1.1rem;
+            cursor: pointer
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 44px 22px
+        }
+
+        .page-title {
+            font-size: 2rem;
+            color: var(--navy);
+            margin-bottom: 28px
+        }
+
+        .page-title::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin-top: 10px
+        }
+
+        .card {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 10px rgba(20, 33, 61, .05)
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            color: var(--navy);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .dl {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0 30px
+        }
+
+        .dl div {
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--line)
+        }
+
+        .dl small {
+            display: block;
+            color: var(--muted);
+            font-size: .82rem;
+            text-transform: uppercase;
+            letter-spacing: .6px
+        }
+
+        ul.list {
+            list-style: none
+        }
+
+        ul.list li {
+            padding: 10px 0 10px 22px;
+            border-bottom: 1px dashed var(--line);
+            position: relative
+        }
+
+        ul.list li:last-child {
+            border-bottom: none
+        }
+
+        ul.list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 20px;
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            transform: rotate(45deg)
+        }
+
+        ul.list small {
+            display: block;
+            color: var(--muted)
+        }
+
+        blockquote {
+            border-left: 4px solid var(--gold);
+            padding: 6px 0 6px 20px;
+            font-family: Georgia, serif;
+            font-style: italic;
+            color: var(--navy2);
+            font-size: 1.1rem
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--muted);
+            font-size: .9rem
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity .6s, transform .6s
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: none
+        }
+
+        @media(max-width:760px) {
+            #burger {
+                display: inline-block
+            }
+
+            .menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--navy);
+                flex-direction: column;
+                padding: 10px 22px 16px;
+                border-bottom: 3px solid var(--gold)
+            }
+
+            .menu.open {
+                display: flex
+            }
+
+            .dl {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media print {
+
+            header,
+            footer,
+            #burger {
+                display: none
+            }
+
+            body {
+                background: #fff
+            }
+
+            .card {
+                box-shadow: none;
+                break-inside: avoid
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Nama<span>Anda</span></a>
+            <ul class="menu" id="menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="tentang-saya.html" class="active">Tentang Saya</a></li>
+                <li><a href="pendidikan.html">Pendidikan</a></li>
+                <li><a href="contact.html">Kontak</a></li>
+            </ul>
+            <button id="burger" aria-label="Menu">☰</button>
+        </nav>
+    </header>
+    <main>
+        <h1 class="page-title">Tentang Saya</h1>
+        <section class="card reveal">
+            <h2>Profil</h2>
+            <p class="muted">Saya adalah mahasiswa Sistem Informasi yang memiliki ketertarikan kuat pada pengembangan
+                perangkat lunak dan analisis data. Selama masa studi, saya berusaha menyeimbangkan prestasi akademik,
+                kegiatan organisasi, dan pengembangan diri melalui berbagai pelatihan.</p>
+        </section>
+        <section class="card reveal">
+            <h2>Data Pribadi</h2>
+            <div class="dl">
+                <div><small>Nama Lengkap</small>Nadya</div>
+                <div><small>NIM</small>2023123456</div>
+                <div><small>Tempat, Tanggal Lahir</small>Jakarta, 1 Januari 2005</div>
+                <div><small>Program Studi</small>S1 Teknik Informatika</div>
+                <div><small>Domisili</small>Jakarta, Indonesia</div>
+                <div><small>Bahasa</small>Indonesia, Inggris (aktif)</div>
+            </div>
+        </section>
+        <section class="card reveal">
+            <h2>Visi &amp; Motivasi Akademik</h2>
+            <blockquote>Ilmu yang bermanfaat adalah ilmu yang diamalkan untuk kemajuan bersama.</blockquote>
+            <p class="muted" style="margin-top:14px">Saya ingin terus mendalami bidang rekayasa perangkat lunak serta
+                mengembangkan diri melalui kegiatan akademik, organisasi, dan pelatihan.</p>
+        </section>
+        <section class="card reveal">
+        </section>
+    </main>
+    <footer>&copy; <span id="year"></span> Nama Lengkap Anda. Curriculum Vitae.</footer>
+    <script>
+        document.getElementById("burger").addEventListener("click", function () { document.getElementById("menu").classList.toggle("open") });
+        document.getElementById("year").textContent = new Date().getFullYear();
+        var io = new IntersectionObserver(function (entries) { entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target) } }) }, { threshold: .1 });
+        document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el) });
+    </script>
+</body>
+
+</html>
